@@ -151,8 +151,10 @@ func Compile(show *cue.Show, r *rig.Rig) (*Plan, error) {
 
 		// The cue is over when its slowest move has stopped.
 		longest := 0.0
-		if len(segments) > 0 {
-			longest = segments[0].Profile.Duration
+		for _, seg := range segments {
+			if seg.Profile.Duration > longest {
+				longest = seg.Profile.Duration
+			}
 		}
 
 		placed := CueTime{
